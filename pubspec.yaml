@@ -41,6 +41,11 @@ dependencies:
   uuid: ^4.4.0
   connectivity_plus: ^6.0.5
 
+  # Animações e foco (TV/controle remoto)
+  animate_do: ^3.3.4
+  focus_manager: ^0.1.0
+  shared_preferences: ^2.2.3
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,14 +1,18 @@
+import 'package:club_tv/theme/app_theme.dart';
+import 'package:club_tv/models/conteudo.dart';
 import 'package:flutter/material.dart';
-import '../models/conteudo.dart';
 
+/// Grid de conteúdos (filmes/séries) com pôsteres e foco para controle remoto.
 class ConteudoGridView extends StatelessWidget {
   final List<Conteudo> conteudos;
-  final VoidCallback? onRefresh;
+  final ValueChanged<Conteudo>? onConteudoTapped;
+  final bool autofocusFirst;
 
   const ConteudoGridView({
     super.key,
     required this.conteudos,
-    this.onRefresh,
+    this.onConteudoTapped,
+    this.autofocusFirst = true,
   });
 
   @override
@@ -16,7 +20,7 @@ class ConteudoGridView extends StatelessWidget {
     return GridView.builder(
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
+        crossAxisCount: 4,
         childAspectRatio: 0.66,
         crossAxisSpacing: 12,
         mainAxisSpacing: 16,
@@ -24,7 +28,11 @@ class ConteudoGridView extends StatelessWidget {
       itemCount: conteudos.length,
       itemBuilder: (context, index) {
         final c = conteudos[index];
-        return PosterCard(conteudo: c);
+        return PosterCard(
+          conteudo: c,
+          autofocus: index == 0 && autofocusFirst,
+          onTap: () => onConteudoTapped?.call(c),
+        );
       },
     );
   }

@@ -4,6 +4,7 @@ import 'package:club_tv/screens/catalogo_screen.dart';
 import 'package:club_tv/screens/detalhe_screen.dart';
 import 'package:club_tv/screens/player_screen.dart';
 import 'package:club_tv/screens/ajustes_screen.dart';
+import 'package:club_tv/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -19,16 +20,7 @@ class ClubTvApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Club TV',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: const ColorScheme.dark(
-          primary: Color(0xFF0EA5E9),
-          secondary: Color(0xFF22C55E),
-          surface: Color(0xFF0F172A),
-          background: Color(0xFF020617),
-        ),
-        scaffoldBackgroundColor: const Color(0xFF020617),
-      ),
+      theme: AppTheme.darkTheme(),
       routerConfig: _router,
     );
   }
@@ -41,12 +33,30 @@ final _router = GoRouter(
     GoRoute(path: '/catalogo', builder: (context, state) => const CatalogoScreen()),
     GoRoute(path: '/ajustes', builder: (context, state) => const AjustesScreen()),
     GoRoute(
-      path: '/detalhe/:id',
-      builder: (context, state) => DetalheScreen(id: state.pathParameters['id']!),
+      path: '/detalhe',
+      builder: (context, state) {
+        final url = state.uri.queryParameters['url'] ?? '';
+        final titulo = state.uri.queryParameters['titulo'] ?? 'Conteúdo';
+        if (url.isEmpty) {
+          return const Scaffold(
+            body: Center(child: Text('Conteúdo não encontrado')),
+          );
+        }
+        return PlayerScreen(url: url, titulo: titulo);
+      },
     ),
     GoRoute(
-      path: '/player/:id',
-      builder: (context, state) => PlayerScreen(id: state.pathParameters['id']!),
+      path: '/player',
+      builder: (context, state) {
+        final url = state.uri.queryParameters['url'] ?? '';
+        final titulo = state.uri.queryParameters['titulo'] ?? 'Reproduzir';
+        if (url.isEmpty) {
+          return const Scaffold(
+            body: Center(child: Text('Nenhuma URL de vídeo informada')),
+          );
+        }
+        return PlayerScreen(url: url, titulo: titulo);
+      },
     ),
   ],
 );
